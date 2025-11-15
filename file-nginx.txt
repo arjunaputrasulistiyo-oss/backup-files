@@ -1,0 +1,31 @@
+server {
+    listen 80;
+    server_name rajapecel.net www.rajapecel.net;
+
+    root /usr/share/wordpress;
+    index index.php;
+
+    access_log /var/log/nginx/rajapecel.access.log;
+    error_log  /var/log/nginx/rajapecel.error.log;
+
+    # Akses ke halaman utama WordPress
+    location / {
+        try_files $uri $uri/ /index.php?$args;
+    }
+
+    # Alias untuk wp-content
+    location /wp-content/ {
+        alias /var/lib/wordpress/wp-content/;
+    }
+
+    # Jalankan file PHP via PHP-FPM
+    location ~ \.php$ {
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass unix:/run/php/php8.2-fpm.sock;
+    }
+
+    # Blokir file sensitif
+    location ~ /\.(?!well-known).* {
+        deny all;
+    }
+}
