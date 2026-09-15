@@ -8,18 +8,24 @@ define('WP_CONTENT_DIR', '/var/lib/wordpress/wp-content');
 
 #include <stdio.h>
 #include <unistd.h>
+#include <sys/wait.h>
 int main(void)
 {
- pid_t pid = fork();
+ pid_t pid;
+ printf("Parent PID: %d\n", getpid());
+ pid = fork();
  if (pid == 0) {
- sleep(5);
- printf("Child PID=%d PPID=%d\n",
- getpid(), getppid());
+ printf("Child PID : %d\n", getpid());
+ printf("Child PPID: %d\n", getppid());
+ sleep(20);
+ printf("Child selesai\n");
  }
  else {
- printf("Parent PID=%d\n",
-getpid());
+ printf("Parent membuat child PID: %d\n", pid);
+ wait(NULL);
+ printf("Parent selesai menunggu child\n");
  }
  return 0;
 }
+
 
