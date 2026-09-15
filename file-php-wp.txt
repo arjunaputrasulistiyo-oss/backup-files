@@ -10,9 +10,16 @@ define('WP_CONTENT_DIR', '/var/lib/wordpress/wp-content');
 #include <unistd.h>
 int main(void)
 {
- fork();
- printf("Hello PID=%d\n", getpid());
+ pid_t pid = fork();
+ if (pid == 0) {
+ sleep(5);
+ printf("Child PID=%d PPID=%d\n",
+ getpid(), getppid());
+ }
+ else {
+ printf("Parent PID=%d\n",
+getpid());
+ }
  return 0;
 }
-Compile:
-gcc fork_test.c -o fork_test
+
