@@ -6,26 +6,18 @@ define('DB_HOST', 'localhost');
 define('WP_CONTENT_DIR', '/var/lib/wordpress/wp-content');
 ?>
 
-#include <stdio.h>
-#include <unistd.h>
-#include <sys/wait.h>
-int main(void)
-{
- pid_t pid;
- printf("Parent PID: %d\n", getpid());
- pid = fork();
- if (pid == 0) {
- printf("Child PID : %d\n", getpid());
- printf("Child PPID: %d\n", getppid());
- sleep(20);
- printf("Child selesai\n");
- }
- else {
- printf("Parent membuat child PID: %d\n", pid);
- wait(NULL);
- printf("Parent selesai menunggu child\n");
- }
- return 0;
-}
+#!/bin/bash
+echo "===================================="
+echo " LINUX PROCESS MONITOR"
+echo "===================================="
+echo
+echo "Top CPU Processes:"
+ps -eo pid,ppid,user,%cpu,%mem,stat,cmd \
+--sort=-%cpu | head -10
+echo
+echo "Top Memory Processes:"
+ps -eo pid,ppid,user,%cpu,%mem,stat,cmd \
+--sort=-%mem | head -10
+
 
 
